@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나의 연애 스타일 테스트</title>
+<style>
+body{font-family:Arial, sans-serif;background:#ffeef3;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+#app{background:white;padding:30px;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,0.1);width:420px;text-align:center}
+button{margin:8px;padding:10px 16px;border:none;border-radius:8px;background:#ff6b9a;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#ff4d85}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="app">
+<h2>💖 나의 연애 스타일 테스트</h2>
+<div id="question"></div>
+<div id="answers"></div>
+<button id="nextBtn" class="hidden">다음</button>
+<div id="result" class="hidden"></div>
+</div>
+
+<script>
+const quiz=[
+{
+q:"연인이 하루 종일 연락이 없다면?",
+a:[
+{text:"걱정돼서 먼저 연락한다",type:"care"},
+{text:"나도 내 시간을 보낸다",type:"free"},
+{text:"서운하지만 기다린다",type:"emotional"}
+]
+},
+{
+q:"데이트 스타일은?",
+a:[
+{text:"계획적인 데이트",type:"care"},
+{text:"즉흥 여행",type:"free"},
+{text:"분위기 좋은 곳",type:"emotional"}
+]
+},
+{
+q:"연인이 힘들어할 때 나는?",
+a:[
+{text:"옆에서 해결해주려고 한다",type:"care"},
+{text:"시간을 주며 지켜본다",type:"free"},
+{text:"공감하고 위로한다",type:"emotional"}
+]
+},
+{
+q:"연애에서 가장 중요한 것은?",
+a:[
+{text:"책임감",type:"care"},
+{text:"자유",type:"free"},
+{text:"감정",type:"emotional"}
+]
+},
+{
+q:"연인이 질투하면?",
+a:[
+{text:"안심시켜준다",type:"care"},
+{text:"간섭은 싫다",type:"free"},
+{text:"귀엽다고 느낀다",type:"emotional"}
+]
+}
+]
+
+let index=0
+let score={care:0,free:0,emotional:0}
+let selected=null
+
+const q=document.getElementById("question")
+const a=document.getElementById("answers")
+const next=document.getElementById("nextBtn")
+const result=document.getElementById("result")
+
+function showQuestion(){
+selected=null
+next.classList.add("hidden")
+q.innerHTML=`<h3>${quiz[index].q}</h3>`
+a.innerHTML=""
+quiz[index].a.forEach((choice,i)=>{
+let btn=document.createElement("button")
+btn.innerText=choice.text
+btn.onclick=()=>{
+selected=choice.type
+next.classList.remove("hidden")
+}
+a.appendChild(btn)
+})
+}
+
+next.onclick=()=>{
+if(selected) score[selected]++
+index++
+if(index<quiz.length) showQuestion()
+else showResult()
+}
+
+function showResult(){
+q.classList.add("hidden")
+a.classList.add("hidden")
+next.classList.add("hidden")
+
+let style=Object.keys(score).reduce((a,b)=>score[a]>score[b]?a:b)
+
+let text=""
+let match=""
+
+if(style==="care"){
+text="💗 헌신형 연애 스타일: 상대를 잘 챙기고 책임감이 강한 스타일"
+match="✨ 궁합: 자유로운 스타일 (서로 균형을 맞춰줌)"
+}
+
+if(style==="free"){
+text="🕊 자유형 연애 스타일: 서로의 공간과 자유를 중요하게 생각"
+match="✨ 궁합: 감정형 스타일 (감정적 안정 제공)"
+}
+
+if(style==="emotional"){
+text="🌙 감정형 연애 스타일: 감정 교감과 공감을 중요하게 생각"
+match="✨ 궁합: 헌신형 스타일 (안정적인 관계)"
+}
+
+result.innerHTML=`<h3>당신의 결과</h3><p>${text}</p><p>${match}</p>`
+result.classList.remove("hidden")
+}
+
+showQuestion()
+</script>
+</body>
+</html>
